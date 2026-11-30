@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { BrandMascot } from './BrandMascot';
 import { Shield, FileText, Cookie, Receipt, Mail, MapPin, User, Terminal } from 'lucide-react';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 export const Footer: React.FC = () => {
   return (
     <footer className="w-full bg-oled-surface border-t border-oled-border text-zinc-400 mt-auto">
@@ -112,7 +114,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Bar */}
         <div className="pt-6 border-t border-oled-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 font-mono">
           <div>
-            &copy; 2026 Spiny3D &bull; Maintained by Dwij Kansagara (Rajkot, India).
+            &copy; {CURRENT_YEAR} Spiny3D &bull; Maintained by Dwij Kansagara (Rajkot, India).
           </div>
           <div className="flex items-center gap-4">
             <span>India DPDP Act Ready</span>
