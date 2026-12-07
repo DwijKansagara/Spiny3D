@@ -30,8 +30,11 @@ import type {
   ModelArchetype,
 } from '../types';
 import { ArrowLeft, Box, Sparkles, AlertCircle } from 'lucide-react';
+import { Turntable } from '@lucasmarkes/hairline/react';
+import { useReducedMotion } from 'framer-motion';
 
 export const Home: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion();
   // App State: 'upload' | 'processing' | 'viewer'
   const [viewState, setViewState] = useState<'upload' | 'processing' | 'viewer'>('upload');
 
@@ -253,18 +256,32 @@ export const Home: React.FC = () => {
             ======================================================== */}
         {viewState === 'upload' && (
           <div className="space-y-10">
-            {/* Semantic Hero Heading */}
-            <div className="space-y-3 text-center sm:text-left max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-oled-surface border border-oled-border text-xs font-mono text-emerald-400">
-                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>360° Volumetric 3D Mesh Reconstruction</span>
+            {/* Semantic Hero Heading + Pointer-Reactive Isometric Turntable */}
+            <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.65fr] gap-8 items-center">
+              <div className="space-y-4 text-center sm:text-left">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-oled-surface border border-oled-border text-xs font-mono text-emerald-400">
+                  <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>360° Volumetric 3D Mesh Reconstruction</span>
+                </div>
+                <h1 className="text-3xl sm:text-4xl lg:text-[2.6rem] font-bold tracking-tight text-zinc-100 font-mono leading-[1.12]">
+                  Transform 2D Images into Interactive 3D Models
+                </h1>
+                <p className="text-sm sm:text-base text-zinc-400 leading-relaxed font-sans max-w-2xl">
+                  Generate full 360° standalone 3D models with responsive touch and mouse orbit controls. Inspect solid topology from every angle, test studio lighting, and export standard binary .GLB assets instantly.
+                </p>
               </div>
-              <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-100 font-mono">
-                Transform 2D Images into Interactive 3D Models
-              </h1>
-              <p className="text-sm sm:text-base text-zinc-400 leading-relaxed font-sans">
-                Generate full 360° standalone 3D models with responsive touch and mouse orbit controls. Inspect solid topology from every angle, test studio lighting, and export standard binary .GLB assets instantly.
-              </p>
+
+              <div
+                aria-hidden="true"
+                className="hidden lg:flex items-center justify-center rounded-2xl bg-oled-surface/80 border border-oled-border p-4 min-h-[196px] shadow-subtle"
+              >
+                <Turntable
+                  theme="dark"
+                  play={!shouldReduceMotion}
+                  intensity={0.75}
+                  className="w-44 h-44 text-emerald-400"
+                />
+              </div>
             </div>
 
             {/* Upload Zone */}

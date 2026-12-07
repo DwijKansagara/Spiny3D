@@ -5,6 +5,11 @@
 @layer base {
   :root {
     color-scheme: dark;
+    --spiny-bg: #090a0f;
+    --spiny-surface: #12141c;
+    --spiny-panel: #181b26;
+    --spiny-border: #2a3044;
+    --spiny-accent: #10b981;
     --sat: env(safe-area-inset-top, 0px);
     --sar: env(safe-area-inset-right, 0px);
     --sab: env(safe-area-inset-bottom, 0px);
@@ -18,7 +23,7 @@
 
   body {
     @apply min-h-screen bg-oled-bg text-zinc-200 selection:bg-emerald-500/30 selection:text-emerald-200;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   /* Accessible focus styling */

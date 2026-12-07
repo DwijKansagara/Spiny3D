@@ -1,6 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { UploadCloud, Camera, AlertCircle, CheckCircle2, Image as ImageIcon, Sparkles } from 'lucide-react';
+import { Camera, AlertCircle, CheckCircle2, Image as ImageIcon, Sparkles } from 'lucide-react';
+import { Exploded } from '@lucasmarkes/hairline/react';
 import { validateImageFile } from '../utils/fileSecurity';
 import { BorderBeam } from './BorderBeam';
 import { springTactile } from '../utils/motion';
@@ -145,14 +146,18 @@ export const UploadZone: React.FC<UploadZoneProps> = ({
           id="camera-capture-input"
         />
 
-        {/* Upload Icon with micro-spring hover */}
-        <motion.div
-          whileHover={shouldReduceMotion ? undefined : { scale: 1.08, rotate: [0, -3, 3, 0] }}
-          transition={springTactile}
-          className="w-16 h-16 rounded-2xl bg-oled-panel border border-oled-border flex items-center justify-center mb-4 text-emerald-400 shadow-subtle relative z-10"
+        {/* Isometric Pointer-Reactive Object Stage (21st.dev Illos + Hairline inspired) */}
+        <div
+          aria-hidden="true"
+          className="w-32 h-28 rounded-2xl bg-oled-panel/90 border border-oled-border flex items-center justify-center mb-5 text-emerald-400 shadow-subtle relative z-10 overflow-hidden"
         >
-          <UploadCloud className="w-8 h-8" aria-hidden="true" />
-        </motion.div>
+          <Exploded
+            theme="dark"
+            play={!shouldReduceMotion}
+            intensity={0.65}
+            className="w-28 h-24"
+          />
+        </div>
 
         <h2 className="text-lg sm:text-xl font-semibold text-zinc-100 mb-2 font-mono relative z-10">
           Drop your 2D image here or browse
