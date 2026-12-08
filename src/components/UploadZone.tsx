@@ -128,6 +128,7 @@ export const UploadZone: React.FC<UploadZoneProps> = ({
           }}
           disabled={isProcessing || isValidating}
           id="file-upload-input"
+          aria-label="Upload image file"
         />
 
         {/* Camera capture input for mobile devices */}
@@ -144,6 +145,7 @@ export const UploadZone: React.FC<UploadZoneProps> = ({
           }}
           disabled={isProcessing || isValidating}
           id="camera-capture-input"
+          aria-label="Capture photo with camera"
         />
 
         {/* Isometric Pointer-Reactive Object Stage (21st.dev Illos + Hairline inspired) */}

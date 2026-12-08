@@ -75,7 +75,7 @@ export const Footer: React.FC = () => {
               <div className="flex items-center gap-2">
                 <User className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
                 <span className="text-zinc-200 font-medium">Dwij Kansagara</span>
-                <span className="text-zinc-500 text-[11px]">(He/Him)</span>
+                <span className="text-zinc-400 text-[11px]">(He/Him)</span>
               </div>
               <div className="flex items-center gap-2 text-zinc-400">
                 <Terminal className="w-3.5 h-3.5 text-zinc-400" aria-hidden="true" />
@@ -112,7 +112,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 border-t border-oled-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 font-mono">
+        <div className="pt-6 border-t border-oled-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400 font-mono">
           <div>
             &copy; {CURRENT_YEAR} Spiny3D &bull; Maintained by Dwij Kansagara (Rajkot, India).
           </div>
