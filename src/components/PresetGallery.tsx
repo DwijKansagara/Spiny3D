@@ -78,7 +78,7 @@ export const PresetGallery: React.FC<PresetGalleryProps> = ({
             Instant 3D models pre-bundled for immediate inspection without uploading a photo.
           </p>
         </div>
-        <span className="text-[11px] font-mono text-zinc-500">
+        <span className="text-[11px] font-mono text-zinc-400">
           4 standard assets available
         </span>
       </div>
